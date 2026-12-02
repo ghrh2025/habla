@@ -1,6 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+// ONE-TIME MOVE: old GitHub Pages address -> Cloudflare address. Carries kids' progress (stars, streaks, skills).
+(function(){
+  var NEW='https://habla.reciprocity-holdings-llc.workers.dev/';
+  try{
+    if(/github\.io$/.test(location.hostname)){
+      var b=document.createElement('div');
+      b.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#2ea44f;color:#fff;padding:14px;text-align:center;font:700 16px system-ui';
+      var a=document.createElement('a');a.textContent='Habla has a new home. Tap here to move (keeps all progress)';a.style.cssText='color:#fff;text-decoration:underline';
+      a.href=NEW;
+      a.onclick=function(){var d=localStorage.getItem('habla-data');if(d)a.href=NEW+'#migrate='+encodeURIComponent(btoa(unescape(encodeURIComponent(d))));};
+      b.appendChild(a);document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(b);});
+    } else if(location.hash.indexOf('#migrate=')===0){
+      var raw=decodeURIComponent(location.hash.slice(9));
+      var d=decodeURIComponent(escape(atob(raw)));JSON.parse(d);
+      if(!localStorage.getItem('habla-data')){localStorage.setItem('habla-data',d);}
+      history.replaceState(null,'',location.pathname);location.reload();
+    }
+  }catch(e){}
+})();
+</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>¡Habla! — Spanish Practice</title>
