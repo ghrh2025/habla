@@ -16,7 +16,7 @@
     } else if(location.hash.indexOf('#migrate=')===0){
       var raw=decodeURIComponent(location.hash.slice(9));
       var d=decodeURIComponent(escape(atob(raw)));JSON.parse(d);
-      if(!localStorage.getItem('habla-data')){localStorage.setItem('habla-data',d);}
+      var inc=JSON.parse(d),cur={};try{cur=JSON.parse(localStorage.getItem('habla-data'))||{};}catch(e){}for(var k in inc){if(!cur[k]||(inc[k].stars||0)>(cur[k].stars||0))cur[k]=inc[k];}localStorage.setItem('habla-data',JSON.stringify(cur));
       history.replaceState(null,'',location.pathname);location.reload();
     }
   }catch(e){}
