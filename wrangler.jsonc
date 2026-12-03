@@ -1,6 +1,7 @@
 {
   "name": "habla",
+  "main": "src/worker.js",
   "compatibility_date": "2025-09-01",
-  "assets": { "directory": "./" },
+  "assets": { "directory": "./", "binding": "ASSETS", "run_worker_first": true },
   "observability": { "enabled": true }
 }

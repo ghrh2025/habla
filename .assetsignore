@@ -7,3 +7,4 @@ README.md
 .assetsignore
 package.json
 package-lock.json
+src
